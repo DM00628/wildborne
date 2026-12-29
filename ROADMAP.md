@@ -7,7 +7,7 @@
 | 3 Vertical slice | One region, one faction, one branching story, saves, touch | Built; needs play-testing with people and real phones |
 | 4 Living world | Pathfinding, ageing and families, faction politics, injuries and care, more events | Next |
 | 5 Expansion | Stoneward, Reedhaven and Duskveil regions; leading and founding a faction; seasons that change play | Later |
-| 6 Distribution | Public web release, desktop builds, store packaging | Web build ready to publish; desktop builds unsigned |
+| 6 Distribution | Public web release, desktop builds, store packaging | Web build published on GitHub Pages; desktop builds unsigned |
 | 7 Multiplayer | Evaluation only | Not started; see SECURITY.md for the conditions |
 
 ## Leaving Phase 3

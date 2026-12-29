@@ -4,6 +4,8 @@ Live as a wild cat in a forest that remembers what you do. A single-player 3D ro
 
 This repository holds version 0.3, the **vertical slice**: one woodland region, five cats with their own lives, and one branching story with three outcomes.
 
+**Play it now: <https://dm00628.github.io/wildborne/>**
+
 ## Play it locally
 
 ```bash

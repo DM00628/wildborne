@@ -11,6 +11,10 @@
 - Installable offline web package with update prompt; desktop exports
 - Unit, key-event, full-playthrough and browser tests
 
+### Published
+- Public on GitHub Pages at <https://dm00628.github.io/wildborne/>
+- `check_site.mjs` can compare against any build folder
+
 ### Fixed before release
 - Talking now takes priority over objects beside a cat
 - Progress is saved at every story step

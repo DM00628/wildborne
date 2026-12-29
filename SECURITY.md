@@ -24,4 +24,4 @@ Do not start without all of these:
 - A cost ceiling and a plan for abuse and denial of service.
 
 ## Reporting a problem
-No contact address is published yet. The owner should add one before the public release.
+No contact address is published yet. The game is now public, so the owner should add one.

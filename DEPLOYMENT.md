@@ -2,7 +2,7 @@
 
 The game is a folder of static files, `build/web`, about 10.4 MiB. It needs https and nothing else: no server code, database or keys.
 
-**Status: not published.** There is no public address yet.
+**Status: published** on 29 December 2026 with GitHub Pages at <https://dm00628.github.io/wildborne/>, from <https://github.com/DM00628/wildborne>. Pushing runs the tests and a build but does not change the live game; publishing is always started by hand (Option B, step 3).
 
 ## One-time setup
 1. Get Godot 4.8 stable and its export templates from <https://godotengine.org/download> and compare them with the published SHA-512 sums.
@@ -39,8 +39,14 @@ Zip the contents of `build/web`, upload as HTML, 1280×720. It runs inside a fra
 ## After publishing
 
 ```bash
-node scripts/check_site.mjs https://your-address/
+gh run download <run-id> -n github-pages -D test-results/ci && mkdir -p test-results/ci/site && tar -xf test-results/ci/artifact.tar -C test-results/ci/site
 ```
+
+```bash
+node scripts/check_site.mjs https://dm00628.github.io/wildborne/ test-results/ci/site
+```
+
+Compare with the build GitHub made, not a local one: `engine.bin`, `index.pck` and `sw.js` differ slightly between machines.
 
 Then follow "Before each release" in [TEST_PLAN.md](TEST_PLAN.md). Only share the address once that passes.
 

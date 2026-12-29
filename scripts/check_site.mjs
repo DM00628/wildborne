@@ -1,9 +1,9 @@
-// Confirms a deployed copy is complete and identical to build/web. Usage: node scripts/check_site.mjs https://example.com/
+// Confirms a deployed copy is complete and identical to build/web. Usage: node scripts/check_site.mjs https://example.com/ [build folder, default build/web]
 import { readdirSync, readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-const base = process.argv[2]?.replace(/\/?$/, "/"), dir = join(dirname(fileURLToPath(import.meta.url)), "../build/web");
+const base = process.argv[2]?.replace(/\/?$/, "/"), dir = process.argv[3] ?? join(dirname(fileURLToPath(import.meta.url)), "../build/web");
 if (!base) { console.error("Give the site address."); process.exit(2); }
 const sum = (b) => createHash("sha256").update(b).digest("hex");
 const files = readdirSync(dir).filter((f) => f !== "_headers" && !f.startsWith("."));
