@@ -1,0 +1,3 @@
+#!/bin/sh
+# Tile screenshots into one review sheet with the engine itself. Usage: scripts/sheet.sh out.png a.png b.png ...
+D="$(cd "$(dirname "$0")/.." && pwd)"; exec "$D/scripts/godot.sh" --headless --path "$D/game" -s tests/sheet.gd -- "$@" >/dev/null 2>&1

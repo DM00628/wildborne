@@ -1,0 +1,8 @@
+tools/
+build/
+node_modules/
+game/.godot/
+*.tmp
+.DS_Store
+test-results/
+.playwright-mcp/

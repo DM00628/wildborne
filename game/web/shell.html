@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Same policy as _headers, for hosts that cannot send headers. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' data: blob:; media-src 'self' blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Wildborne: Whispers of the Forest</title>
+<meta name="description" content="Live as a wild cat in a forest that remembers what you do. Free, in your browser, no account.">
+<meta name="theme-color" content="#0e181a">
+<meta property="og:title" content="Wildborne: Whispers of the Forest">
+<meta property="og:description" content="Live as a wild cat in a forest that remembers what you do.">
+<meta property="og:image" content="icon_512.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon_192.png">
+<link rel="apple-touch-icon" href="icon_180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="shell.css">
+</head>
+<body>
+<canvas id="canvas" tabindex="0" aria-label="Wildborne game view">This game needs a browser that supports canvas.</canvas>
+<div id="load" role="status" aria-live="polite">
+  <svg viewBox="0 0 400 190" aria-hidden="true"><circle cx="286" cy="58" r="30" fill="#f6eed8"/>
+    <path d="M0 150 L36 92 L62 138 L96 66 L134 144 L170 104 L206 150 L252 82 L290 146 L330 96 L366 140 L400 108 V190 H0Z" fill="#1c3a39"/>
+    <path d="M0 172 Q100 142 200 158 T400 162 V190 H0Z" fill="#0a1415"/>
+    <path d="M172 164 c-7-24 -1-40 8-50 c-4-7 -6-18 -4-31 l13 10 c5-2 10-2 15 0 l13-10 c2 13 0 24 -4 31 c9 10 15 27 8 50 Z" fill="#0a1415"/>
+    <path d="M220 160 c20 0 24-16 18-32 c12 14 8 38 -17 40Z" fill="#0a1415"/></svg>
+  <h1>Wildborne</h1>
+  <p id="msg">Gathering the forest</p>
+  <div id="bar"><i></i></div>
+  <p id="note"></p>
+</div>
+<div id="turn">Turn your device sideways to play.</div>
+<div id="update" hidden><span>A new version of the forest is ready. Your save is kept.</span><button id="reload">Reload</button><button id="later">Later</button></div>
+<noscript>Wildborne needs JavaScript to run. Please turn it on and reload.</noscript>
+<script type="application/json" id="config">$GODOT_CONFIG</script>
+<script src="$GODOT_URL"></script>
+<script src="boot.js"></script>
+</body>
+</html>

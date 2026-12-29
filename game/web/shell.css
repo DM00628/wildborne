@@ -1,0 +1,19 @@
+html, body { margin: 0; height: 100%; background: #0e181a; color: #f4ecd6; overflow: hidden; touch-action: none; overscroll-behavior: none; font: 17px/1.5 ui-rounded, "Segoe UI", system-ui, sans-serif; }
+#canvas { display: block; position: fixed; inset: 0; width: 100%; height: 100%; outline: none; -webkit-user-select: none; user-select: none; }
+#load { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; background: linear-gradient(#141f3c, #3a3f66 55%, #a8654e); transition: opacity .8s; padding: 24px; text-align: center; }
+#load.gone { opacity: 0; pointer-events: none; }
+#load svg { width: min(400px, 80vw); border-radius: 26px 9px; }
+#load h1 { font-size: 44px; font-weight: 600; margin: 18px 0 0; }
+#load p { margin: 4px 0 16px; }
+#note:empty { display: none; }
+#note { max-width: 46ch; background: #0c191acc; padding: 14px 20px; border-radius: 18px 6px; white-space: pre-line; }
+#bar { width: min(320px, 70vw); height: 8px; border-radius: 4px; background: #0c191a88; overflow: hidden; }
+#bar i { display: block; height: 100%; width: 0; background: #f0a94b; transition: width .25s; }
+.failed #bar { display: none; }
+#turn { display: none; position: fixed; inset: 0; place-content: center; background: #0e181a; font-size: 22px; text-align: center; padding: 30px; }
+@media (orientation: portrait) and (pointer: coarse) { #turn { display: grid; } }
+#update { position: fixed; left: 50%; top: 14px; transform: translateX(-50%); display: flex; gap: 12px; align-items: center; background: #0c191aee; padding: 10px 16px; border-radius: 18px 6px; }
+#update[hidden] { display: none; }
+button { font: inherit; color: #0c191a; background: #f0a94b; border: 0; border-radius: 12px 4px; padding: 8px 16px; min-height: 44px; }
+#later { background: #22504a; color: #f4ecd6; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

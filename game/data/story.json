@@ -1,0 +1,171 @@
+{
+"stages": {
+ "wake": {"title":"Washed Ashore","text":"The flood left you on a strange bank. Find the river and drink.","target":"at:52,96","on":"drank","next":"hunt"},
+ "hunt": {"title":"Washed Ashore","text":"Your belly is hollow. Crouch, creep close to a mouse, then pounce.","target":"prey","on":"caught","next":"cross","enter":["xp:exploration:5"]},
+ "cross": {"title":"Washed Ashore","text":"You smell other cats across the water. Find a way over; a fallen log lies to the north.","target":"npc:pip"},
+ "meet_oriel": {"title":"The Quiet Larder","text":"Pip told you to find Oriel, by the tall stone in Briarwatch.","target":"npc:oriel"},
+ "earn": {"title":"The Quiet Larder","text":"Earn your place. Share two catches with the larder, and bring Tamsin three sunwort.","target":"at:-104,8"},
+ "report": {"title":"The Quiet Larder","text":"You have done what was asked. Speak with Oriel.","target":"npc:oriel"},
+ "ask": {"title":"The Quiet Larder","text":"Food is going missing. Ask Corrow what was found, and see what Pip knows.","target":"npc:corrow"},
+ "trail": {"title":"A Trail of Feathers","text":"Follow the scent from the larder. It leads north-west, toward the Old Stair.","target":"at:-78,-58"},
+ "confront": {"title":"A Trail of Feathers","text":"Someone is living under the Old Stair. Speak with them.","target":"npc:vesper"},
+ "decide": {"title":"What the Stair Kept","text":"Vesper is hurt and hungry. Bring two sunwort and one catch to help, or tell Corrow where the thief sleeps.","target":"npc:vesper"},
+ "answer": {"title":"What the Stair Kept","text":"Vesper can walk again. Oriel is waiting for an answer about the larder.","target":"npc:oriel"},
+ "exposed": {"title":"What the Stair Kept","text":"Corrow has gone to the Old Stair. Tell Oriel it is done.","target":"npc:oriel"},
+ "stone": {"title":"The Listening Stone","text":"Oriel says the stone hears what you are. Go and listen, and choose where you belong.","target":"at:-42,46","on":"use_stone_main","next":"vow"},
+ "vow": {"title":"The Listening Stone","text":"Choose where you belong.","target":"at:-42,46","on":"use_stone_main","next":"vow"},
+ "free": {"title":"The Living Wood","text":"The wood goes on, and so do you. Hunt, wander, tend your friendships, and find the whisper-stones.","target":""}
+},
+"openings": {
+ "pip": [
+  {"if":["stage:cross|hunt|wake"],"node":"pip_1"},
+  {"if":["stage:ask","!flag:asked_pip"],"node":"pip_ask"},
+  {"if":["stage:decide","!flag:pip_confessed"],"node":"pip_confess"},
+  {"if":["flag:vesper_exposed","!flag:pip_grief"],"node":"pip_grief"},
+  {"if":["flag:vesper_sheltered","!flag:pip_joy"],"node":"pip_joy"},
+  {"if":["flag:vesper_moonwell","!flag:pip_secret"],"node":"pip_secret"}],
+ "oriel": [
+  {"if":["stage:cross|meet_oriel|hunt|wake"],"node":"oriel_1"},
+  {"if":["stage:report"],"node":"oriel_report"},
+  {"if":["stage:answer"],"node":"oriel_answer"},
+  {"if":["stage:exposed"],"node":"oriel_exposed"}],
+ "tamsin": [
+  {"if":["!flag:met_tamsin","!stage:wake|hunt|cross|meet_oriel"],"node":"tamsin_1"},
+  {"if":["!flag:gave_herbs","item:sunwort:3","!stage:wake|hunt|cross|meet_oriel"],"node":"tamsin_herbs"},
+  {"if":["stage:decide","!flag:tamsin_hint"],"node":"tamsin_hint"},
+  {"if":["flag:gave_herbs","item:sunwort:3"],"node":"tamsin_more"}],
+ "corrow": [
+  {"if":["!flag:met_corrow","!stage:wake|hunt|cross|meet_oriel|decide"],"node":"corrow_1"},
+  {"if":["stage:ask"],"node":"corrow_ask"},
+  {"if":["stage:decide"],"node":"corrow_decide"}],
+ "vesper": [
+  {"if":["stage:trail|confront|ask"],"node":"vesper_1"},
+  {"if":["stage:decide","item:sunwort:2","item:prey:1"],"node":"vesper_help"},
+  {"if":["stage:decide","item:sunwort:2","item:fish:1"],"node":"vesper_help_fish"},
+  {"if":["stage:decide"],"node":"vesper_wait"},
+  {"if":["flag:vesper_sheltered","!flag:vesper_thanks"],"node":"vesper_thanks"},
+  {"if":["flag:vesper_moonwell","!flag:vesper_thanks"],"node":"vesper_thanks_moon"}]
+},
+"nodes": {
+ "pip_1":{"who":"pip","text":"Whoa. You came out of the RIVER. I saw you. Well, I saw a wet lump, and then the lump sneezed.","choices":[
+   {"text":"I am a cat, not a lump. My name is {name}.","next":"pip_2","do":["memory:pip:was_kind:6"]},
+   {"text":"Are you out here on your own, little one?","next":"pip_2b","do":["memory:pip:was_kind:8","xp:healing:3"]},
+   {"text":"Move, kit. You are in my way.","next":"pip_2c","do":["memory:pip:was_rude:-8"]}]},
+ "pip_2":{"who":"pip","text":"{name}! I am Pip. I live in Briarwatch, just along the path. We have a stone that listens and a cat that growls. You should come.","next":"pip_3"},
+ "pip_2b":{"who":"pip","text":"I am scouting. It is very official. Nobody knows I am doing it, which is how you can tell it is scouting. I am Pip!","next":"pip_3"},
+ "pip_2c":{"who":"pip","text":"Oh. I was only... Fine. Briarwatch is that way. They will want to look at you. They look at everybody.","next":"pip_3"},
+ "pip_3":{"who":"pip","text":"Follow the dirt path west and ask for Oriel, by the tall stone. And if she asks where you met me, it was INSIDE the brambles.","choices":[
+   {"text":"Your secret is safe with me.","do":["trust:pip:6","flag:pip_covered","stage:meet_oriel"]},
+   {"text":"I will not lie for you, but I will not bring it up.","do":["trust:pip:2","stage:meet_oriel"]}]},
+
+ "oriel_1":{"who":"oriel","text":"A stranger, river-soaked, walking on our path as if it were yours. I am Oriel. I keep this hollow. What are you called, and what do you want here?","choices":[
+   {"text":"I am {name}. The flood took everything. I only want a dry place to sleep.","next":"oriel_2","do":["memory:oriel:was_kind:4"]},
+   {"text":"{name}. I can hunt. I will not be a burden.","next":"oriel_2","do":["trust:oriel:5","trust:corrow:3"]},
+   {"text":"I do not answer to brambles.","next":"oriel_2b","do":["memory:oriel:was_rude:-6"]}]},
+ "oriel_2":{"who":"oriel","text":"Hm. Straight enough. Did you meet anyone on the way? A small, orange, disobedient someone?","choices":[
+   {"text":"No one, once I was past the brambles.","if":["flag:pip_covered"],"next":"oriel_3","do":["trust:pip:6","trust:oriel:-2","flag:lied_for_pip"]},
+   {"text":"Pip was at the river, and was kind to me.","next":"oriel_3","do":["trust:oriel:6","trust:pip:-3"]},
+   {"text":"I would rather not say.","next":"oriel_3","do":["trust:oriel:2","trust:pip:4"]}]},
+ "oriel_2b":{"who":"oriel","text":"No. Brambles do not ask questions. I do. But I have been cold and proud myself, so I will let that one pass.","next":"oriel_3"},
+ "oriel_3":{"who":"oriel","text":"Here is our custom. Those who sleep in the hollow add to it. Put two catches in the larder, the wide stump there. And our mender, Tamsin, needs sunwort: three good stems. It grows on the rise to the west.","next":"oriel_4"},
+ "oriel_4":{"who":"oriel","text":"Do that and you may use the empty den for as long as you need it. After that, we will see what you are.","do":["flag:met_oriel","stage:earn","xp:leadership:5"]},
+
+ "tamsin_1":{"who":"tamsin","text":"You are the one from the river! Sit, sit. Hm. No fever, two bruises, and a great deal of mud. I am Tamsin. I mend what can be mended.","choices":[
+   {"text":"Oriel says you need sunwort.","next":"tamsin_2","do":["flag:met_tamsin"]},
+   {"text":"How did you become a mender?","next":"tamsin_1b","do":["flag:met_tamsin","memory:tamsin:was_kind:5"]}]},
+ "tamsin_1b":{"who":"tamsin","text":"I was a dreadful hunter. I kept apologising to the mice. Then one winter the coughing came, and I found I was not dreadful at sitting up all night. Nobody had asked me that in years, you know.","next":"tamsin_2"},
+ "tamsin_2":{"who":"tamsin","text":"Three stems of sunwort would see us through a month. Follow the path south-west out of the hollow and climb the rise. Look for yellow, and leave the roots so it comes back."},
+ "tamsin_herbs":{"who":"tamsin","text":"Is that sunwort I smell? Oh, look at the colour of it!","choices":[
+   {"text":"Take three. I left the roots in.","next":"tamsin_herbs2","do":["take:sunwort:3","flag:gave_herbs","memory:tamsin:brought_herbs:12","xp:healing:20","rep:briarwatch:5","event:earned"]},
+   {"text":"Not yet. I may need it myself."}]},
+ "tamsin_herbs2":{"who":"tamsin","text":"You are a treasure. Chew one stem yourself if you ever twist a paw; it loosens the ache. Now I can stop counting leaves in my sleep."},
+ "tamsin_hint":{"who":"tamsin","text":"You smell of old stone. And of someone else's fever. I will not ask. But if I had a friend with a bad leg, I would bring two stems of sunwort and something to eat, and I would not wait for morning.","do":["flag:tamsin_hint","xp:healing:5"]},
+ "tamsin_more":{"who":"tamsin","text":"More sunwort? You will spoil me.","choices":[
+   {"text":"Take three for the shelf.","do":["take:sunwort:3","memory:tamsin:brought_herbs:5","rep:briarwatch:2","xp:healing:8"]},
+   {"text":"Just passing by."}]},
+
+ "corrow_1":{"who":"corrow","text":"So you are what the river coughed up. I am Corrow. I feed this place. If you hunt here, you hunt quietly, and you do not take the last of anything.","choices":[
+   {"text":"Show me how you do it.","next":"corrow_2","do":["flag:met_corrow","trust:corrow:6","xp:hunting:6"]},
+   {"text":"I hunted alone long before I met you.","next":"corrow_2b","do":["flag:met_corrow","trust:corrow:2"]},
+   {"text":"You sound worried.","next":"corrow_2c","do":["flag:met_corrow","trust:corrow:4","xp:leadership:4"]}]},
+ "corrow_2":{"who":"corrow","text":"Low. Slower than you think. If its head comes up, stop breathing. Rain covers you. Mud betrays you. That is all of it. The rest is being hungry enough."},
+ "corrow_2b":{"who":"corrow","text":"Then you know what an empty patch of forest sounds like. Good. Listen for it."},
+ "corrow_2c":{"who":"corrow","text":"I count the larder every dusk and every dawn. The numbers do not agree. So yes."},
+ "corrow_ask":{"who":"corrow","text":"Four catches gone in six nights. No blood, no mess. Whoever it is knows when I sleep. And look here, by the stump: a dark hair, and a drag in the dirt. One leg is not working.","choices":[
+   {"text":"A hurt cat, then. Not a raider.","next":"corrow_ask2","do":["trust:corrow:-1","xp:leadership:6"]},
+   {"text":"What will you do if we find them?","next":"corrow_ask3"}]},
+ "corrow_ask2":{"who":"corrow","text":"A thief with a limp is still a thief. The scent runs north-west to the Old Stair. Duskveil ground, once. You have a better nose than you have manners. Follow it.","do":["stage:trail","present:vesper:1"]},
+ "corrow_ask3":{"who":"corrow","text":"See them past the ridge, and see they do not come back. Winter does not care about anyone's reasons. The scent runs north-west, to the Old Stair. Go and look.","do":["stage:trail","present:vesper:1"]},
+ "corrow_decide":{"who":"corrow","text":"Well? You have been to the Stair. You have it on your paws. Who is eating our winter?","choices":[
+   {"text":"A Duskveil cat, under the arch. Lame. Go now and you will catch her.","next":"corrow_told","do":["flag:vesper_exposed","memory:corrow:kept_word:18","rep:briarwatch:10","rep:duskveil:-25"]},
+   {"text":"I need more time.","do":["trust:corrow:-3"]},
+   {"text":"Would you still chase them off if they were starving?","next":"corrow_soft","if":["trust:corrow:8"]}]},
+ "corrow_soft":{"who":"corrow","text":"... Ask me after I have eaten. No. Ask Oriel. Oriel is allowed to be soft. I am only allowed to be right.","do":["trust:corrow:3","flag:corrow_doubt"]},
+ "corrow_told":{"who":"corrow","text":"Good. That was well done, and it will not feel like it. Tell Oriel. I will be back by moonrise.","do":["present:vesper:0","stage:exposed","log:Corrow drove a lame Duskveil cat past the ridge."]},
+
+ "pip_ask":{"who":"pip","text":"The larder? I do not know anything about the larder. Why would I know anything about it? Who said I did?","choices":[
+   {"text":"No one said that, Pip. But you are shaking.","next":"pip_ask2","do":["trust:pip:4"]},
+   {"text":"Corrow will find out sooner or later.","next":"pip_ask3","do":["trust:pip:-5"]}]},
+ "pip_ask2":{"who":"pip","text":"If somebody took something, but it was for a good reason, is that still taking? I am asking for no reason.","do":["flag:asked_pip"]},
+ "pip_ask3":{"who":"pip","text":"Corrow finds out about everything except being nice. Leave me alone.","do":["flag:asked_pip"]},
+ "pip_confess":{"who":"pip","text":"You found her. I can smell it. Please do not tell. I took the food. Not her. She told me to stop and I did not stop. She taught me the names of the stars, {name}. Corrow only ever taught me to be quiet.","choices":[
+   {"text":"You did a brave thing in a foolish way. I will help her.","do":["flag:pip_confessed","memory:pip:was_kind:12","trust:pip:8"]},
+   {"text":"Everyone here goes hungry when the larder does.","do":["flag:pip_confessed","trust:pip:-4","xp:leadership:6"]}]},
+ "pip_grief":{"who":"pip","text":"She did not even get to say goodbye. Corrow said it was fair. If that is fair then I do not like fair.","choices":[
+   {"text":"I am sorry, Pip. I thought it was right.","do":["flag:pip_grief","trust:pip:6"]},
+   {"text":"It kept the hollow fed.","do":["flag:pip_grief","trust:pip:-8"]}]},
+ "pip_joy":{"who":"pip","text":"She gets the guest den! And Corrow has to share a sunny patch with her, and he is SO cross, and yesterday he brought her a vole and said it was an accident!","do":["flag:pip_joy","trust:pip:10"]},
+ "pip_secret":{"who":"pip","text":"I went to the Stair and it was empty, but someone had scratched a star in the dirt. That means she is all right. Nobody knows what it means except us.","do":["flag:pip_secret","trust:pip:8"]},
+
+ "vesper_1":{"who":"vesper","text":"Stop there. You walk like a river cat and smell of brambles. So either you are lost, or they sent you.","choices":[
+   {"text":"They sent me. I came to listen first.","next":"vesper_2","do":["trust:vesper:8","xp:leadership:5"]},
+   {"text":"You have been stealing from hungry cats.","next":"vesper_2b","do":["trust:vesper:-5"]},
+   {"text":"Your leg. Let me look at it.","next":"vesper_2c","if":["trait:gentle"],"do":["trust:vesper:12","xp:healing:10"]}]},
+ "vesper_2":{"who":"vesper","text":"Then you are the first of them who has. I am Vesper, of Duskveil. The flood that brought you broke a tree across me. I cannot hunt on three legs. Barely, on four.","next":"vesper_3"},
+ "vesper_2b":{"who":"vesper","text":"I have stolen nothing. Things were left for me. I told the one who left them to stop. Would you have put it back, in my place?","next":"vesper_3"},
+ "vesper_2c":{"who":"vesper","text":"... You ask that before you ask my name. It is Vesper. A tree came down on me in the flood. It is hot to the touch, and it does not hold me.","next":"vesper_3"},
+ "vesper_3":{"who":"vesper","text":"I know what the big spotted one will do when he learns I am here. I have watched him count. Two stems of sunwort and one good meal, and I could walk away from this place on my own. Or you could go back and tell them. I would not blame you. I would remember it.","choices":[
+   {"text":"I will bring what you need.","do":["stage:decide","memory:vesper:was_kind:8","flag:promised_vesper"]},
+   {"text":"I have to think about who I owe.","do":["stage:decide"]}]},
+ "vesper_wait":{"who":"vesper","text":"Two stems of sunwort. Something to eat. I can wait. I am very good at waiting."},
+ "vesper_help":{"who":"vesper","text":"You came back. I had a wager with the moon about it, and I have lost.","choices":[
+   {"text":"Eat first. Then hold still.","next":"vesper_after","do":["take:sunwort:2","take:prey:1","memory:vesper:kept_word:25","rep:duskveil:15","xp:healing:30","flag:vesper_healed"]},
+   {"text":"Not yet."}]},
+ "vesper_help_fish":{"who":"vesper","text":"Is that trout? You have either very good luck or very wet paws.","choices":[
+   {"text":"Eat first. Then hold still.","next":"vesper_after","do":["take:sunwort:2","take:fish:1","memory:vesper:kept_word:25","rep:duskveil:15","xp:healing:30","flag:vesper_healed"]},
+   {"text":"Not yet."}]},
+ "vesper_after":{"who":"vesper","text":"It holds. It aches, but it holds. Now there is the other matter. Your warden will ask you who has been in her larder. What will you say?","choices":[
+   {"text":"The truth. And that you should be given a den.","next":"vesper_truth","do":["flag:plan_truth","stage:answer"]},
+   {"text":"Nothing. Go to the Moonwell and rest. You were never here.","next":"vesper_hide","do":["flag:plan_secret","stage:answer"]}]},
+ "vesper_truth":{"who":"vesper","text":"A Duskveil cat inside the brambles. My mother would laugh until she fell off the ridge. Go on, then. I will be here. If they come with claws, at least I can run."},
+ "vesper_hide":{"who":"vesper","text":"East, over the river, where the caps glow. Yes. I know it. You should know that a kept secret weighs something, {name}. Come and see me when it gets heavy.","do":["flag:vesper_moonwell"]},
+ "vesper_thanks":{"who":"vesper","text":"Four walls and a roof made of sticks. The young one snores through one of them. I had forgotten what it was like, to be somewhere on purpose.","do":["flag:vesper_thanks","trust:vesper:10","xp:leadership:10"]},
+ "vesper_thanks_moon":{"who":"vesper","text":"You found the right mushrooms. Sit. In Duskveil we say that a friend is someone who knows where you sleep and has told no one. There is a place in the dark for you, if you ever want it.","do":["flag:vesper_thanks","trust:vesper:12","rep:duskveil:10"]},
+
+ "oriel_report":{"who":"oriel","text":"Two catches, and Tamsin is singing over her leaves. She is a terrible singer. You have done what you said you would. That is rarer than it ought to be.","next":"oriel_report2","do":["memory:oriel:kept_word:10"]},
+ "oriel_report2":{"who":"oriel","text":"So I will trust you with something. Food is leaving the larder at night. Corrow is ready to chase the first shadow he sees. I would rather know the truth than have a fight. You are new; you owe no one here. Will you look into it?","choices":[
+   {"text":"I will find out what is happening.","do":["trust:oriel:4","stage:ask"]},
+   {"text":"And if the truth is unwelcome?","next":"oriel_report3"}]},
+ "oriel_report3":{"who":"oriel","text":"It usually is. Bring it to me anyway. Start with Corrow; then talk to Pip, who hears everything and pretends otherwise.","do":["trust:oriel:3","stage:ask"]},
+ "oriel_exposed":{"who":"oriel","text":"Corrow told me. A lame Duskveil cat, alone, sent over the ridge with the nights turning. The larder will be full. I asked for the truth and you brought it. I only wish it had come to me before it went to Corrow.","choices":[
+   {"text":"I chose the hollow over a stranger.","next":"oriel_stone","do":["trust:oriel:2","memory:oriel:exposed_vesper:-3"]},
+   {"text":"I regret it.","next":"oriel_stone","do":["trust:oriel:6","memory:oriel:exposed_vesper:-1"]}]},
+ "oriel_answer":{"who":"oriel","text":"You have been gone a while, and you have sunwort on your whiskers. So. Who has been in my larder?","choices":[
+   {"text":"Pip fed a wounded Duskveil cat named Vesper. She can walk now. Let her stay.","if":["flag:plan_truth"],"next":"oriel_truth","do":["memory:oriel:spoke_for_vesper:14","xp:leadership:30"]},
+   {"text":"Whoever it was, they have moved on. It will not happen again.","if":["flag:plan_secret"],"next":"oriel_secret","do":["memory:oriel:lied:-8"]},
+   {"text":"There was a Duskveil cat. I healed her, and I sent her away safe. I will not say where.","if":["flag:plan_secret"],"next":"oriel_half","do":["trust:oriel:4","memory:oriel:kept_word:4"]}]},
+ "oriel_truth":{"who":"oriel","text":"Pip. Of course it was Pip. ... There used to be a lantern in the great oak, did you know? For a sister who walked off into the dark. We let it go out, and we have told ourselves ever since that she chose to be lost.","next":"oriel_truth2"},
+ "oriel_truth2":{"who":"oriel","text":"She may have the guest den. Corrow will shout. Let him; he is better after. You have done a larger thing than you know, {name}.","next":"oriel_stone","do":["flag:vesper_sheltered","rep:briarwatch:12","rep:duskveil:15","memory:corrow:spoke_for_vesper:-4","memory:tamsin:spoke_for_vesper:12","memory:pip:spoke_for_vesper:20","bond:corrow:vesper:-10","log:Oriel opened the hollow to a Duskveil cat.","event:folk_moved"]},
+ "oriel_secret":{"who":"oriel","text":"'They.' 'Moved on.' I have been lied to by experts, and you are not one. But the larder is safe, and you are looking me in the eye, so I will carry the question a while longer.","next":"oriel_stone","do":["rep:duskveil:10","memory:corrow:lied:-6","event:folk_moved"]},
+ "oriel_half":{"who":"oriel","text":"You mended one of theirs and you are telling me so to my face. Hm. I do not like it. I like you rather more. Keep your secret, then, and I shall keep half of it from Corrow.","next":"oriel_stone","do":["rep:duskveil:12","rep:briarwatch:4","event:folk_moved"]},
+ "oriel_stone":{"who":"oriel","text":"There is one thing left. The Listening Stone. Every cat who sleeps here has stood before it once and said aloud where they belong. It does not answer. It only makes it harder to lie. Go when you are ready.","do":["stage:stone"]},
+
+ "vow":{"who":"stone","text":"The stone is cool, and hums very faintly, like a throat about to speak. You think of the river, and of everyone who has looked you in the eye since. Where do you belong, {name}?","choices":[
+   {"text":"Here. I am of Briarwatch.","next":"vow_briar","do":["ally:briarwatch","rep:briarwatch:15","trust:oriel:10","trust:corrow:6","trust:tamsin:8","trust:pip:8","xp:leadership:25"]},
+   {"text":"In the dark, with those who walk alone together. Duskveil.","next":"vow_dusk","if":["rep:duskveil:20"],"do":["ally:duskveil","rep:duskveil:20","trust:vesper:15","trust:corrow:-6","xp:exploration:25"]},
+   {"text":"Nowhere yet. I am my own.","next":"vow_none","do":["ally:wanderer","trust:oriel:3","trust:vesper:4","xp:exploration:15","xp:hunting:10"]}]},
+ "vow_briar":{"who":"stone","text":"Behind you someone small tries to cheer quietly, and fails. The brambles stir, though there is no wind. You will sleep tonight among people who know your name.","do":["stage:free","log:You swore yourself to Briarwatch.","event:ending"]},
+ "vow_dusk":{"who":"stone","text":"The hum drops lower, almost out of hearing. Nobody in the hollow says a word against you. Far off, past the river, a single voice calls twice and stops.","do":["stage:free","log:You took the fourth sister's road, to Duskveil.","event:ending"]},
+ "vow_none":{"who":"stone","text":"The hum does not change. Perhaps the stone has heard that answer before, from the first of the four. The path runs both ways out of the brambles, and tonight both of them are yours.","do":["stage:free","log:You kept your own road.","event:ending"]}
+}
+}
